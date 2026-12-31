@@ -2,121 +2,71 @@
 <html lang="es">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>AR School Quiz: juegos educativos de cálculo y música</title>
-<link rel="canonical" href="https://rafgim2.github.io/ARSchoolQuiz/">
-<meta name="description" content="Accede a juegos web de cálculo mental, tablas de multiplicar, lectura de notas y capitales europeas desde un mismo sitio.">
-  <!-- Importación de la fuente Audiowide desde Google Fonts -->
-  <link href="https://fonts.googleapis.com/css2?family=Audiowide&display=swap" rel="stylesheet">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>AR School Quiz · Tu aula, otro universo</title>
+  <link rel="canonical" href="https://rafgim2.github.io/ARSchoolQuiz/">
+  <meta name="description" content="Cuatro aventuras educativas de multiplicaciones, cálculo mental, notas musicales y capitales europeas. Juega en pantalla o en realidad aumentada en dispositivos compatibles.">
+  <meta name="theme-color" content="#0b1425">
   <style>
-    body {
-      margin: 0;
-      padding: 0;
-      font-family: sans-serif;
-      overflow-y: auto;
-      background-color: #fbeec1;
-    }
-    h1 {
-      text-align: center;
-      margin-top: 20px;
-      font-family: "Audiowide", sans-serif;
-      font-size: 2em;
-      font-weight: bold;
-    }
-    .credit {
-      text-align: center;
-      font-size: 1em;
-      margin: -15px 0 0px;
-    }
-    .credit a {
-      text-decoration: none;
-      color: blue;
-    }
-    .container {
-      display: grid;
-      gap: 10px;
-      padding: 20px;
-    }
-    /* Modo vertical: 1 columna */
-    @media (orientation: portrait) {
-      .container {
-         grid-template-columns: 1fr;
-      }
-    }
-    /* Modo horizontal: 2 columnas */
-    @media (orientation: landscape) {
-      .container {
-         grid-template-columns: repeat(2, 1fr);
-      }
-    }
-    .launcher {
-      text-align: center;
-    }
-    .launcher img {
-      max-width: 100%;
-      height: auto;
-      cursor: pointer;
-      display: block;
-      margin: 0 auto;
-    }
-    /* Estilos para el botón Leaderboards */
-    .leaderboard-btn {
-      display: block;
-      width: 200px;
-      margin: 20px auto;
-      padding: 10px;
-      font-size: 1em;
-      cursor: pointer;
-      border: none;
-      border-radius: 5px;
-      background-color: #ccc;
-      transition: background-color 0.3s;
-    }
+  :root{color-scheme:dark;--bg:#0b1425;--ink:#f6f7ff;--muted:#a9b9d1;--line:#ffffff1a;--surface:#121e32}
+  *{box-sizing:border-box}html{min-height:100%;background:var(--bg)}body{min-height:100svh;margin:0;font:500 16px/1.5 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:var(--ink);background:radial-gradient(ellipse at 12% -15%,#254566 0,transparent 46%),radial-gradient(ellipse at 95% 30%,#272147 0,transparent 41%),var(--bg);overflow-x:hidden}
+  body::before{content:"";position:fixed;inset:0;pointer-events:none;background-image:radial-gradient(#94c8ed70 1px,transparent 1px);background-size:95px 95px;mask-image:linear-gradient(#000,transparent 75%);opacity:.28;z-index:0}
+  main{position:relative;max-width:1180px;margin:auto;padding:clamp(16px,4vw,48px) clamp(14px,3vw,32px) 25px}
+  .top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:clamp(14px,3vw,30px)}
+  .brand,.back{display:flex;align-items:center;gap:10px;color:var(--muted);font-size:.77rem;letter-spacing:.13em;text-transform:uppercase;text-decoration:none;font-weight:800}.brand span{background:linear-gradient(135deg,#62dcff,#a28af9);color:#071120;font-size:1.04rem;letter-spacing:-.08em;width:43px;height:43px;display:grid;place-items:center;border-radius:13px;font-weight:950;box-shadow:0 6px 20px #0005}.tools{display:flex;align-items:center;gap:8px}.pill{display:flex;align-items:center;justify-content:center;gap:9px;min-height:43px;padding:8px 14px;border:1px solid #ffffff24;background:#142037;border-radius:999px;color:var(--ink);font:inherit;font-weight:750;font-size:.82rem;text-decoration:none;cursor:pointer}.pill[hidden]{display:none}.pill:hover{background:#243655}.pill:focus-visible,.card:focus-visible{outline:3px solid #84d9ff;outline-offset:4px}.pill svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.8}
+  .hero{display:flex;justify-content:space-between;align-items:end;gap:24px;padding-bottom:20px}.eyebrow{font-size:.73rem;letter-spacing:.18em;text-transform:uppercase;font-weight:800;color:#80deff;margin:0 0 7px}.hero h1{font-size:clamp(2.5rem,5.7vw,5rem);line-height:.96;letter-spacing:-.067em;margin:0;font-weight:900}.hero h1 em{font-style:normal;color:transparent;background:linear-gradient(90deg,#85e6ff,#9d9cfb 100%);background-clip:text;-webkit-background-clip:text}.tagline{margin:11px 0 0;font-size:clamp(.96rem,1.8vw,1.18rem);color:var(--muted);max-width:620px}.device{max-width:230px;padding:10px 14px;border-radius:15px;border:1px solid #ffffff20;background:#101b2c;display:flex;align-items:center;gap:10px;font-size:.78rem;color:#c5d5eb;line-height:1.35}.device-dot{flex:none;width:9px;height:9px;border-radius:50%;background:#79edc1;box-shadow:0 0 14px #4cd8a9}.device strong{display:block;color:white;font-size:.86rem}
+  .sectiontitle{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:12px 0 10px}.sectiontitle h2{margin:0;font-size:.85rem;letter-spacing:.15em;text-transform:uppercase}.sectiontitle span{font-size:.78rem;color:var(--muted)}
+  .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+  .card{--accent:#77dcff;position:relative;display:flex;flex-direction:column;overflow:hidden;border:1px solid color-mix(in srgb,var(--accent) 35%,transparent);border-radius:20px;isolation:isolate;text-decoration:none;color:var(--ink);background:linear-gradient(146deg,color-mix(in srgb,var(--accent) 13%,#131e32),#121e32 65%);box-shadow:0 12px 25px #0004;transition:transform .23s,border .23s,box-shadow .23s;min-width:0}
+  .card:hover{transform:translateY(-3px);border-color:var(--accent);box-shadow:0 16px 36px #0005,0 0 17px color-mix(in srgb,var(--accent) 24%,transparent)}
+  .card .artwork{position:relative;aspect-ratio:16/7;overflow:hidden;background:radial-gradient(ellipse at center,color-mix(in srgb,var(--accent) 35%,#122240),#101828)}
+  .card img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .45s}
+  .card:hover img{transform:scale(1.035)}.artwork:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#0b142590,transparent 55%);pointer-events:none}
+  .number{position:absolute;z-index:1;left:13px;top:13px;background:#0a1225ce;border:1px solid #ffffff3a;padding:5px 10px;border-radius:999px;color:var(--accent);font-weight:900;font-size:.75rem;letter-spacing:.06em}
+  .card-body{display:flex;flex:1;align-items:center;justify-content:space-between;gap:14px;padding:14px 18px 17px}.card-body>div{min-width:0;flex:1}.card-kicker{display:flex;align-items:center;gap:7px;color:var(--accent);font-weight:800;font-size:.7rem;letter-spacing:.13em;text-transform:uppercase}.card h3{margin:3px 0 2px;font-size:clamp(1.2rem,2.4vw,1.75rem);letter-spacing:-.04em;line-height:1.1}.card p{margin:5px 0 0;font-size:.88rem;color:#c2cde0;max-width:48ch}.play{flex:none;width:45px;height:45px;background:var(--accent);color:#0a1525;border-radius:14px;display:grid;place-items:center;box-shadow:0 3px 18px color-mix(in srgb,var(--accent) 24%,transparent)}.play svg{width:24px;stroke:currentColor;fill:none;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}.calculation{--accent:#ffc176}.music{--accent:#e0a9ff}.capitals{--accent:#75e8b3}
+  footer{display:flex;align-items:center;justify-content:space-between;gap:12px;color:#99aac2;font-size:.78rem;margin-top:22px;border-top:1px solid var(--line);padding-top:16px}footer a{color:inherit;text-decoration:none}footer a:hover{color:white;text-decoration:underline}
+  @media(max-width:650px){main{padding-top:14px}.top .brand{font-size:.65rem;letter-spacing:.08em}.top .brand span{width:37px;height:37px}.pill{padding:7px 10px;min-height:39px}.tools .text{display:none}.hero{align-items:flex-start;flex-direction:column;gap:11px;padding-bottom:6px}.device{max-width:100%;font-size:.73rem;min-height:40px;padding:7px 10px}.device strong{display:inline;margin-right:5px}.grid{gap:12px}.card-body{padding:10px 11px 13px;gap:6px;align-items:flex-start}.card-body>div{width:100%}.card-kicker{font-size:.58rem;letter-spacing:.07em}.card h3{font-size:1.12rem}.card p{font-size:.77rem;line-height:1.3}.play{position:absolute;z-index:2;top:7px;right:7px;width:25px;height:25px;border-radius:8px;margin:0}.play svg{width:18px}.number{font-size:.61rem;left:7px;top:7px;padding:3px 7px}.card{border-radius:14px}.card .artwork{aspect-ratio:4/3}footer{margin-top:16px;flex-wrap:wrap}}
+  @media(min-width:651px) and (max-height:900px){main{padding-top:20px;padding-bottom:14px}.top{margin-bottom:16px}.hero{padding-bottom:8px}.hero h1{font-size:clamp(2.6rem,4.7vw,4rem)}.tagline{margin-top:7px;font-size:1rem}.sectiontitle{margin-top:7px}.grid{gap:12px}.card .artwork{aspect-ratio:auto;height:clamp(110px,21vh,190px)}.card-body{padding:9px 14px 11px}.card h3{font-size:clamp(1.2rem,2.1vw,1.55rem)}.card p{font-size:.84rem;margin-top:4px}.play{width:36px;height:36px;border-radius:11px}footer{margin-top:12px;padding-top:10px}}@media(max-width:365px){.grid{grid-template-columns:1fr}.card .artwork{aspect-ratio:16/8}.card h3{font-size:1.25rem}.card p{font-size:.84rem}}
+  @media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important}}
   </style>
 </head>
 <body>
-  <h1>- AR School Quiz -</h1>
-  <div class="credit">
-    <a href="https://www.youtube.com/@rafgim" target="_blank">© By Rafael Gimeno</a>
+<main>
+<header class="top">
+  <a class="brand" href="https://www.rafaelgimeno.com/"><span>AR</span> RAFAEL GIMENO · LEARNING LAB</a>
+  <div class="tools">
+    <button id="musicToggle" class="pill" hidden aria-label="Activar música del menú" aria-pressed="false" title="Música del menú"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10v4h4l5 4V6l-5 4H4z"/><path id="soundWave" d="m16 9 5 6m0-6-5 6"/></svg><span class="text">Música</span></button>
+    <a class="pill" href="https://rafgim2.github.io/ARSchoolQuizLeaderboards/" aria-label="Clasificaciones"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3h8v8a4 4 0 0 1-8 0V3zM8 5H4v2a4 4 0 0 0 4 4m8-6h4v2a4 4 0 0 1-4 4m-4 4v5m-4 1h8"/></svg><span class="text">Clasificaciones</span></a>
   </div>
-  <div class="container">
-    <div class="launcher">
-      <a href="https://rafgim2.github.io/ARMultimusic" target="_blank">
-        <img src="https://raw.githubusercontent.com/rafgim2/ARSchoolQuiz/main/ARM.jpeg" alt="ARM">
-      </a>
-    </div>
-    <div class="launcher">
-      <a href="https://rafgim2.github.io/ARCalculation" target="_blank">
-        <img src="https://raw.githubusercontent.com/rafgim2/ARSchoolQuiz/main/ARCalc.jpeg" alt="ARCalc">
-      </a>
-    </div>
-    <div class="launcher">
-      <a href="https://rafgim2.github.io/ARMusic" target="_blank">
-        <img src="https://raw.githubusercontent.com/rafgim2/ARSchoolQuiz/main/ARMusic.jpeg" alt="ARMusic">
-      </a>
-    </div>
-    <div class="launcher">
-      <a href="https://rafgim2.github.io/ARCapitals" target="_blank">
-        <img src="https://raw.githubusercontent.com/rafgim2/ARSchoolQuiz/main/ARCapitals.jpeg" alt="ARCapitals">
-      </a>
-    </div>
-  </div>
-  
-  <!-- Botón Leaderboards -->
-  <button class="leaderboard-btn" id="leaderboardBtn">Leaderboards</button>
-
-  <script>
-    document.getElementById('leaderboardBtn').addEventListener('click', function() {
-      var btn = this;
-      // Cambiar el color del botón a verde claro (#90EE90)
-      btn.style.backgroundColor = '#90EE90';
-      // Volver al color original después de 500 ms (medio segundo)
-      setTimeout(function() {
-        btn.style.backgroundColor = '#ccc';
-      }, 500);
-      // Abrir la URL en una nueva pestaña
-      window.open('https://rafgim2.github.io/ARSchoolQuizLeaderboards/', '_blank');
-    });
-  </script>
-</body>
-</html>
+</header>
+<section class="hero">
+<div><p class="eyebrow">4 mundos · 4 desafíos</p><h1>AR School <em>Quiz</em></h1><p class="tagline">Tu aula, otro universo. Pon a prueba lo que sabes y descubre una nueva forma de jugar y aprender.</p></div>
+<div class="device" aria-live="polite"><span class="device-dot"></span><div><strong id="deviceTitle">Listo para jugar</strong><span id="deviceDescription">La aventura se adapta a tu dispositivo.</span></div></div>
+</section>
+<div class="sectiontitle"><h2>Elige tu aventura</h2><span>Selecciona un mundo</span></div>
+<section class="grid" aria-label="Juegos disponibles">
+<a class="card multiplication" href="https://rafgim2.github.io/ARMultimusic/">
+  <div class="artwork"><img src="art/multiplication.webp" alt="" width="1100" height="620"><span class="number">01 · MATEMÁTICAS</span></div>
+  <div class="card-body"><div><div class="card-kicker">× · Entrenamiento</div><h3>AR Multiplicaciones</h3><p>Domina las tablas y encuentra el resultado correcto.</p></div><span class="play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg></span></div>
+</a>
+<a class="card calculation" href="https://rafgim2.github.io/ARCalculation/">
+  <div class="artwork"><img src="art/calculation.webp" alt="" width="1100" height="620"><span class="number">02 · MATEMÁTICAS</span></div>
+  <div class="card-body"><div><div class="card-kicker">+ − · Agilidad mental</div><h3>AR Cálculo</h3><p>Entrena tu rapidez con operaciones de cálculo mental.</p></div><span class="play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg></span></div>
+</a>
+<a class="card music" href="https://rafgim2.github.io/ARMusic/">
+  <div class="artwork"><img src="art/music.webp" alt="" width="1100" height="620"><span class="number">03 · MÚSICA</span></div>
+  <div class="card-body"><div><div class="card-kicker">♪ · Lenguaje musical</div><h3>AR Notas Musicales</h3><p>Reconoce las notas y mejora tu lectura del pentagrama.</p></div><span class="play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg></span></div>
+</a>
+<a class="card capitals" href="https://rafgim2.github.io/ARCapitals/">
+  <div class="artwork"><img src="art/capitals.webp" alt="" width="1100" height="620"><span class="number">04 · GEOGRAFÍA</span></div>
+  <div class="card-body"><div><div class="card-kicker">◎ · Exploración</div><h3>AR Capitales</h3><p>Viaja por Europa y descubre las capitales de sus países.</p></div><span class="play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg></span></div>
+</a>
+</section>
+<footer><span>© By Rafael Gimeno · Juegos educativos</span><a href="https://www.rafaelgimeno.com/">Más proyectos</a></footer>
+</main>
+<script>
+(()=>{const ua=navigator.userAgent||"",quest=/OculusBrowser|\bQuest\b/i.test(ua),ios=/iPad|iPhone|iPod/i.test(ua)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1),android=/Android/i.test(ua)&&!quest;const title=document.querySelector("#deviceTitle"),desc=document.querySelector("#deviceDescription");if(quest){title.textContent="Meta Quest";desc.textContent="Abre un juego y entra en realidad mixta."}else if(ios||android){title.textContent=ios?"iPhone / iPad":"Android";desc.textContent="Modos disponibles al elegir tu aventura."}else{title.textContent="Ordenador";desc.textContent="Juega en pantalla con ratón o toque."}
+const btn=document.querySelector("#musicToggle"),wave=document.querySelector("#soundWave");let audio=new Audio("menu-theme.mp3");audio.loop=true;audio.preload="none";audio.volume=.28;let enabled=true;try{enabled=localStorage.getItem("arschool:menuMusic")!=="off"}catch{};const update=()=>{const playing=!audio.paused;btn.setAttribute("aria-pressed",String(playing));btn.setAttribute("aria-label",playing?"Silenciar música del menú":"Activar música del menú");wave.setAttribute("d",playing?"M16 9q4 3 0 6m2-8q7 5 0 10":"m16 9 5 6m0-6-5 6")};audio.addEventListener("play",update);audio.addEventListener("pause",update);audio.addEventListener("error",()=>{update();btn.title="Música no disponible en este momento"});async function start(){if(!enabled||document.hidden)return;try{await audio.play()}catch{}update()}btn.addEventListener("click",()=>{enabled=audio.paused;try{localStorage.setItem("arschool:menuMusic",enabled?"on":"off")}catch{}if(enabled)start();else audio.pause();update()});document.addEventListener("visibilitychange",()=>{if(document.hidden)audio.pause();else start()});window.addEventListener("pagehide",()=>audio.pause());window.addEventListener("pageshow",()=>start());document.addEventListener("pointerdown",e=>{if(enabled&&!e.target.closest("#musicToggle")&&!e.target.closest("a"))start()},{once:true});update();fetch("menu-theme.mp3",{method:"HEAD"}).then(r=>{if(r.ok&&r.headers.get("content-type")?.includes("audio")){btn.hidden=false;start()}}).catch(()=>{});
+})();
+</script>
+</body></html>
